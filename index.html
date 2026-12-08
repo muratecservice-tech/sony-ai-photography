@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171b20"><meta name="description" content="Sony AI 智慧攝影設定助手：依相機、鏡頭、天氣與拍攝主題推薦參數。">
-<title>Sony AI 攝影助手 1.0</title>
+<title>Sony AI 攝影助手 1.2</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="topbar">
- <div class="brand"><div class="brandmark">S</div><div><b>Sony AI 攝影助手</b><small>PHOTOGRAPHY ASSISTANT · 1.0</small></div></div>
+ <div class="brand"><div class="brandmark">S</div><div><b>Sony AI 攝影助手</b><small>PHOTOGRAPHY ASSISTANT · 1.2</small></div></div>
  <button id="installBtn" class="btn ghost" hidden>安裝 App</button>
 </header>
 <main>
@@ -32,25 +32,29 @@
    <div class="weather-head"><div><b>天氣與光線</b><small>可手動選擇，也可取得所在地天氣</small></div><button id="weatherBtn" class="btn outline">⌖ 自動取得天氣</button></div>
    <div id="weatherStatus" class="weather-status">尚未取得即時天氣；可直接手動設定。</div>
    <div class="form-grid">
-    <label>天氣<select id="weather"><option>晴天</option><option>多雲</option><option selected>陰天</option><option>雨天</option><option>霧氣</option></select></label>
-    <label>光線<select id="light"><option>強烈直射陽光</option><option selected>柔和自然光</option><option>逆光</option><option>側光</option><option>低光源</option><option>混合光源</option></select></label>
-    <label>拍攝時段<select id="time"><option>日出／清晨</option><option selected>白天</option><option>黃昏</option><option>夜間</option></select></label>
+    <label>天氣<select id="weather"><option>晴天</option><option>多雲</option><option selected>陰天</option><option>雨天</option><option>霧氣</option><option>雪景</option></select></label>
+    <label>光線<select id="light"><option>強烈直射陽光</option><option selected>柔和自然光</option><option>逆光</option><option>側光</option><option>順光</option><option>窗邊自然光</option><option>室內黃光</option><option>霓虹／人工光</option><option>低光源</option><option>混合光源</option></select></label>
+    <label>拍攝時段<select id="time"><option>日出前</option><option>清晨</option><option>上午</option><option selected>中午</option><option>下午</option><option>黃金時刻</option><option>日落</option><option>藍調時刻</option><option>夜間</option><option>深夜／星空</option></select></label>
     <label>拍攝支撐<select id="support"><option selected>手持</option><option>三腳架</option><option>單腳架</option></select></label>
    </div>
   </div>
   <div class="section-title"><div><span class="eyebrow">03 / CREATIVE DIRECTION</span><h2>拍攝主題與風格</h2></div><span class="step">STEP 03</span></div>
-  <div class="choice-grid" id="subjects">
-   <button class="choice selected" data-value="風景"><span>🏞️</span>風景</button><button class="choice" data-value="人像"><span>👤</span>人像</button><button class="choice" data-value="鳥類"><span>🐦</span>鳥類</button><button class="choice" data-value="野生動物"><span>🦌</span>野生動物</button><button class="choice" data-value="街拍"><span>🏙️</span>街拍／建築</button><button class="choice" data-value="夜景"><span>🌃</span>夜景</button><button class="choice" data-value="星空"><span>🌌</span>星空</button><button class="choice" data-value="花卉微距"><span>🌸</span>花卉／微距</button><button class="choice" data-value="運動"><span>🏃</span>運動</button><button class="choice" data-value="水流與瀑布"><span>💧</span>水流／瀑布</button>
-  </div>
   <div class="form-grid">
-   <label>照片風格<select id="style"><option selected>日系自然</option><option>日系底片</option><option>韓系柔和</option><option>美系電影感</option><option>高級黑白</option><option>鮮豔風景</option><option>真實紀錄</option></select></label>
+   <label>第一層｜拍攝分類<select id="category">
+    <option value="人像" selected>👤 人像攝影</option><option value="風景">🏞️ 風景攝影</option><option value="動物">🐾 動物攝影</option><option value="街拍">🏙️ 街拍／建築</option><option value="微距">🌸 微距／靜物</option><option value="夜景">🌃 夜景／星空</option><option value="旅行">🧳 旅行紀錄</option><option value="運動">🏃 運動／動態</option>
+   </select></label>
+   <label>第二層｜拍攝細項<select id="subjectDetail"></select></label>
+  </div>
+  <div class="style-intro"><b>分層情境推薦</b><small>先選拍攝分類與細項，再搭配時段、天氣、光線及風格，系統會整合成一組拍攝方案。</small></div>
+  <div class="form-grid">
+   <label>照片風格<select id="style"><option selected>日系自然</option><option>日系清新</option><option>日系底片</option><option>韓系柔和</option><option>韓系清透</option><option>美系電影感</option><option>高級時尚</option><option>高級黑白</option><option>鮮豔風景</option><option>復古暖調</option><option>真實紀錄</option></select></label>
    <label>拍攝優先目標<select id="priority"><option selected>畫質優先</option><option>凝結動作</option><option>景深優先</option><option>背景散景</option><option>創意慢速快門</option></select></label>
   </div>
   <div class="form-grid">
    <label>照片格式<select id="photoFormat"><option value="RAW">RAW（後製為主）</option><option value="JPEG">JPEG（相機直出）</option><option value="RAW+JPEG" selected>RAW + JPEG（兩者兼顧）</option></select></label>
    <label>白平衡偏好<select id="wbPreference"><option value="manual" selected>依風格建議 Kelvin</option><option value="auto">自然準確／自動白平衡</option><option value="warm">偏暖色調</option><option value="cool">偏冷清透</option></select></label>
   </div>
-  <div class="style-intro"><b>新增：三組相機風格推薦</b><small>依照你的拍攝條件，同時產生自然版、風格版及創作版 Creative Look 參數。</small></div>
+  <div class="style-intro"><b>Creative Look 僅提供建議</b><small>APP 會提供推薦模式與參數參考，你可自行進入 Sony 相機選單調整；不會連線控制相機。</small></div>
   <label>補充條件（選填）<textarea id="extra" rows="2" placeholder="例如：海邊風很大、鳥正在飛、想拍絲綢流水…"></textarea></label>
   <button id="generateBtn" class="btn primary full">✦ 產生我的攝影設定</button>
   <div id="result" class="result" hidden></div>
@@ -71,6 +75,6 @@
   <button id="saveJournal" class="btn primary">儲存本次攝影紀錄</button><div id="journalList" class="saved-list"></div>
  </section>
 </main>
-<footer><span>SONY AI PHOTOGRAPHY ASSISTANT 1.0</span><span>參數為拍攝起點，請依現場測光與主體動態調整。</span></footer>
+<footer><span>SONY AI PHOTOGRAPHY ASSISTANT 1.2</span><span>參數為拍攝起點；Creative Look 為建議值，請自行於相機設定。</span></footer>
 <script src="./app.js"></script>
 </body></html>
