@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171b20"><meta name="description" content="Sony AI 智慧攝影設定助手：依相機、鏡頭、天氣與拍攝主題推薦參數。">
+<meta name="theme-color" content="#171b20"><meta name="description" content="多品牌 AI 智慧攝影設定助手：支援 Sony、Canon、Nikon、FUJIFILM、Panasonic LUMIX、OM SYSTEM、Leica 等器材。">
 <title>Sony AI 攝影助手 1.2</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
 </head>
@@ -14,7 +14,7 @@
 <main>
  <section class="hero">
   <div><span class="eyebrow">SMART CAMERA SETTINGS</span><h1>讓每一次快門，<br><em>都有更好的準備。</em></h1>
-  <p>選擇器材、拍攝環境與風格，取得可直接參考的 Sony 相機設定。</p></div>
+  <p>選擇器材、拍攝環境與風格，取得可直接參考的相機拍攝設定。</p></div>
   <div class="hero-art"><div class="lens-ring"><div class="lens-core">α</div></div><span>CREATE YOUR LOOK</span></div>
  </section>
  <nav class="tabs" aria-label="主要功能">
@@ -23,6 +23,7 @@
  <section id="studio" class="panel active">
   <div class="section-title"><div><span class="eyebrow">01 / YOUR GEAR</span><h2>拍攝器材</h2></div><span class="step">STEP 01</span></div>
   <div class="form-grid">
+   <label>相機品牌<select id="cameraBrand"><option>Sony</option><option>Canon</option><option>Nikon</option><option>FUJIFILM</option><option>Panasonic LUMIX</option><option>OM SYSTEM</option><option>Leica</option></select></label>
    <label>相機機身<select id="camera"></select></label>
    <label>鏡頭<select id="lens"></select></label>
   </div>
@@ -54,14 +55,14 @@
    <label>照片格式<select id="photoFormat"><option value="RAW">RAW（後製為主）</option><option value="JPEG">JPEG（相機直出）</option><option value="RAW+JPEG" selected>RAW + JPEG（兩者兼顧）</option></select></label>
    <label>白平衡偏好<select id="wbPreference"><option value="manual" selected>依風格建議 Kelvin</option><option value="auto">自然準確／自動白平衡</option><option value="warm">偏暖色調</option><option value="cool">偏冷清透</option></select></label>
   </div>
-  <div class="style-intro"><b>Creative Look 僅提供建議</b><small>APP 會提供推薦模式與參數參考，你可自行進入 Sony 相機選單調整；不會連線控制相機。</small></div>
+  <div class="style-intro"><b>Creative Look 僅提供建議</b><small>Sony 機身提供 Creative Look 建議；其他品牌改提供各家對應的色彩設定方向（如 Picture Style、Picture Control、Film Simulation、Photo Style），由你自行在相機內設定。APP 不會連線控制相機。</small></div>
   <label>補充條件（選填）<textarea id="extra" rows="2" placeholder="例如：海邊風很大、鳥正在飛、想拍絲綢流水…"></textarea></label>
   <button id="generateBtn" class="btn primary full">✦ 產生我的攝影設定</button>
   <div id="result" class="result" hidden></div>
  </section>
  <section id="gear" class="panel">
   <div class="section-title"><div><span class="eyebrow">MY EQUIPMENT</span><h2>器材資料庫</h2></div></div>
-  <p class="muted">內建常見 Sony E 接環機身與鏡頭。選擇「自訂」可記錄其他器材；實際相容性仍請以器材型號及 Sony 官方規格為準。</p>
+  <p class="muted">內建 Sony、Canon、Nikon、FUJIFILM、Panasonic LUMIX、OM SYSTEM、Leica 等常見機身與原廠鏡頭。亦收錄部分 Sigma、Tamron 鏡頭；可用自訂功能補充未列出的型號。接環相容性與轉接功能請以原廠規格為準。</p>
   <div class="form-grid"><label>新增機身／鏡頭名稱<input id="customGear" placeholder="例如：Sony A7 IV、第三方 35mm F1.8"></label><label>類型<select id="customType"><option value="camera">相機機身</option><option value="lens">鏡頭</option></select></label></div>
   <button id="addGear" class="btn outline">＋ 加入自訂器材</button><div id="customGearList" class="saved-list"></div>
  </section>
@@ -75,6 +76,6 @@
   <button id="saveJournal" class="btn primary">儲存本次攝影紀錄</button><div id="journalList" class="saved-list"></div>
  </section>
 </main>
-<footer><span>SONY AI PHOTOGRAPHY ASSISTANT 1.2</span><span>參數為拍攝起點；Creative Look 為建議值，請自行於相機設定。</span></footer>
+<footer><span>AI PHOTOGRAPHY ASSISTANT 1.3</span><span>參數為拍攝起點；Creative Look 為建議值，請自行於相機設定。</span></footer>
 <script src="./app.js"></script>
 </body></html>
