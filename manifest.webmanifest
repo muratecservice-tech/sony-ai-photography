@@ -1,0 +1,23 @@
+{
+  "name": "Sony AI 攝影助手",
+  "short_name": "Sony攝影AI",
+  "description": "Sony 相機智慧攝影設定推薦",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f2",
+  "theme_color": "#171b20",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

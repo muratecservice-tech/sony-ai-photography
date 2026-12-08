@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b20"><meta name="description" content="Sony AI 智慧攝影設定助手：依相機、鏡頭、天氣與拍攝主題推薦參數。">
+<title>Sony AI 攝影助手 1.0</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">S</div><div><b>Sony AI 攝影助手</b><small>PHOTOGRAPHY ASSISTANT · 1.0</small></div></div>
+ <button id="installBtn" class="btn ghost" hidden>安裝 App</button>
+</header>
+<main>
+ <section class="hero">
+  <div><span class="eyebrow">SMART CAMERA SETTINGS</span><h1>讓每一次快門，<br><em>都有更好的準備。</em></h1>
+  <p>選擇器材、拍攝環境與風格，取得可直接參考的 Sony 相機設定。</p></div>
+  <div class="hero-art"><div class="lens-ring"><div class="lens-core">α</div></div><span>CREATE YOUR LOOK</span></div>
+ </section>
+ <nav class="tabs" aria-label="主要功能">
+  <button class="tab active" data-tab="studio">設定推薦</button><button class="tab" data-tab="gear">我的器材</button><button class="tab" data-tab="saved">收藏設定</button><button class="tab" data-tab="journal">攝影紀錄</button>
+ </nav>
+ <section id="studio" class="panel active">
+  <div class="section-title"><div><span class="eyebrow">01 / YOUR GEAR</span><h2>拍攝器材</h2></div><span class="step">STEP 01</span></div>
+  <div class="form-grid">
+   <label>相機機身<select id="camera"></select></label>
+   <label>鏡頭<select id="lens"></select></label>
+  </div>
+  <div class="compat" id="compatNote">選擇機身與鏡頭後，顯示相容性提醒。</div>
+  <div class="section-title"><div><span class="eyebrow">02 / ENVIRONMENT</span><h2>拍攝環境</h2></div><span class="step">STEP 02</span></div>
+  <div class="weather-box">
+   <div class="weather-head"><div><b>天氣與光線</b><small>可手動選擇，也可取得所在地天氣</small></div><button id="weatherBtn" class="btn outline">⌖ 自動取得天氣</button></div>
+   <div id="weatherStatus" class="weather-status">尚未取得即時天氣；可直接手動設定。</div>
+   <div class="form-grid">
+    <label>天氣<select id="weather"><option>晴天</option><option>多雲</option><option selected>陰天</option><option>雨天</option><option>霧氣</option></select></label>
+    <label>光線<select id="light"><option>強烈直射陽光</option><option selected>柔和自然光</option><option>逆光</option><option>側光</option><option>低光源</option><option>混合光源</option></select></label>
+    <label>拍攝時段<select id="time"><option>日出／清晨</option><option selected>白天</option><option>黃昏</option><option>夜間</option></select></label>
+    <label>拍攝支撐<select id="support"><option selected>手持</option><option>三腳架</option><option>單腳架</option></select></label>
+   </div>
+  </div>
+  <div class="section-title"><div><span class="eyebrow">03 / CREATIVE DIRECTION</span><h2>拍攝主題與風格</h2></div><span class="step">STEP 03</span></div>
+  <div class="choice-grid" id="subjects">
+   <button class="choice selected" data-value="風景"><span>🏞️</span>風景</button><button class="choice" data-value="人像"><span>👤</span>人像</button><button class="choice" data-value="鳥類"><span>🐦</span>鳥類</button><button class="choice" data-value="野生動物"><span>🦌</span>野生動物</button><button class="choice" data-value="街拍"><span>🏙️</span>街拍／建築</button><button class="choice" data-value="夜景"><span>🌃</span>夜景</button><button class="choice" data-value="星空"><span>🌌</span>星空</button><button class="choice" data-value="花卉微距"><span>🌸</span>花卉／微距</button><button class="choice" data-value="運動"><span>🏃</span>運動</button><button class="choice" data-value="水流與瀑布"><span>💧</span>水流／瀑布</button>
+  </div>
+  <div class="form-grid">
+   <label>照片風格<select id="style"><option selected>日系自然</option><option>日系底片</option><option>韓系柔和</option><option>美系電影感</option><option>高級黑白</option><option>鮮豔風景</option><option>真實紀錄</option></select></label>
+   <label>拍攝優先目標<select id="priority"><option selected>畫質優先</option><option>凝結動作</option><option>景深優先</option><option>背景散景</option><option>創意慢速快門</option></select></label>
+  </div>
+  <label>補充條件（選填）<textarea id="extra" rows="2" placeholder="例如：海邊風很大、鳥正在飛、想拍絲綢流水…"></textarea></label>
+  <button id="generateBtn" class="btn primary full">✦ 產生我的攝影設定</button>
+  <div id="result" class="result" hidden></div>
+ </section>
+ <section id="gear" class="panel">
+  <div class="section-title"><div><span class="eyebrow">MY EQUIPMENT</span><h2>器材資料庫</h2></div></div>
+  <p class="muted">內建常見 Sony E 接環機身與鏡頭。選擇「自訂」可記錄其他器材；實際相容性仍請以器材型號及 Sony 官方規格為準。</p>
+  <div class="form-grid"><label>新增機身／鏡頭名稱<input id="customGear" placeholder="例如：Sony A7 IV、第三方 35mm F1.8"></label><label>類型<select id="customType"><option value="camera">相機機身</option><option value="lens">鏡頭</option></select></label></div>
+  <button id="addGear" class="btn outline">＋ 加入自訂器材</button><div id="customGearList" class="saved-list"></div>
+ </section>
+ <section id="saved" class="panel">
+  <div class="section-title"><div><span class="eyebrow">YOUR PRESETS</span><h2>收藏設定</h2></div></div><p class="muted">把常用拍攝條件與推薦參數存在這台裝置。</p><div id="favorites" class="saved-list empty-state">尚未收藏設定。</div>
+ </section>
+ <section id="journal" class="panel">
+  <div class="section-title"><div><span class="eyebrow">FIELD NOTES</span><h2>攝影紀錄</h2></div></div>
+  <label>拍攝心得／現場備註<textarea id="journalNote" rows="3" placeholder="記錄實際拍攝結果、曝光是否需要調整…"></textarea></label>
+  <div id="journalContext" class="muted">先產生一組設定，再將它存入攝影紀錄。</div>
+  <button id="saveJournal" class="btn primary">儲存本次攝影紀錄</button><div id="journalList" class="saved-list"></div>
+ </section>
+</main>
+<footer><span>SONY AI PHOTOGRAPHY ASSISTANT 1.0</span><span>參數為拍攝起點，請依現場測光與主體動態調整。</span></footer>
+<script src="./app.js"></script>
+</body></html>
