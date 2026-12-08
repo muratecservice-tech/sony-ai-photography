@@ -1,4 +1,4 @@
-# Sony AI 攝影助手 1.0
+# Sony AI 攝影助手 1.1
 
 手機／平板／桌面響應式 Web App，支援 GitHub Pages 與 PWA 安裝。
 
@@ -8,6 +8,9 @@
 - 手動天氣與光線選擇
 - 使用瀏覽器定位及 Open-Meteo 免費 API 取得當前天氣（需 HTTPS、允許定位及網路）
 - 依拍攝主題、風格、支撐方式及優先目標產生參數起點
+- 新增三組 Creative Look 風格建議：自然版、風格版、創作版
+- 可選 RAW／JPEG／RAW+JPEG 與白平衡偏好
+- 每組風格可獨立收藏
 - 收藏設定、自訂器材、攝影紀錄（儲存在目前瀏覽器 localStorage）
 - PWA manifest、Service Worker、安裝提示
 
@@ -28,3 +31,6 @@
 - Creative Look 可用項目及參數依機身韌體而異；建議將推薦值視為創作方向，先拍 RAW+JPEG 測試。
 - 收藏、器材與攝影紀錄存在本機瀏覽器 localStorage，不會自動跨手機／電腦同步，也不會上傳雲端。
 - 網頁不能直接修改相機實體曝光設定。
+
+## 1.1 風格建議說明
+三組風格參數為建議起點，機身可用 Creative Look 選項與參數範圍依型號／韌體而異。RAW 的 Creative Look 主要供機內預覽與後製參考，JPEG 會套用機內成像處理。白平衡 Kelvin 值請依現場光源校正。

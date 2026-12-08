@@ -1,6 +1,6 @@
 {
-  "name": "Sony AI 攝影助手",
-  "short_name": "Sony攝影AI",
+  "name": "Sony AI 攝影助手 1.1",
+  "short_name": "Sony攝影AI 1.1",
   "description": "Sony 相機智慧攝影設定推薦",
   "start_url": "./",
   "scope": "./",

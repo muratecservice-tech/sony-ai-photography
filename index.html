@@ -46,6 +46,11 @@
    <label>照片風格<select id="style"><option selected>日系自然</option><option>日系底片</option><option>韓系柔和</option><option>美系電影感</option><option>高級黑白</option><option>鮮豔風景</option><option>真實紀錄</option></select></label>
    <label>拍攝優先目標<select id="priority"><option selected>畫質優先</option><option>凝結動作</option><option>景深優先</option><option>背景散景</option><option>創意慢速快門</option></select></label>
   </div>
+  <div class="form-grid">
+   <label>照片格式<select id="photoFormat"><option value="RAW">RAW（後製為主）</option><option value="JPEG">JPEG（相機直出）</option><option value="RAW+JPEG" selected>RAW + JPEG（兩者兼顧）</option></select></label>
+   <label>白平衡偏好<select id="wbPreference"><option value="manual" selected>依風格建議 Kelvin</option><option value="auto">自然準確／自動白平衡</option><option value="warm">偏暖色調</option><option value="cool">偏冷清透</option></select></label>
+  </div>
+  <div class="style-intro"><b>新增：三組相機風格推薦</b><small>依照你的拍攝條件，同時產生自然版、風格版及創作版 Creative Look 參數。</small></div>
   <label>補充條件（選填）<textarea id="extra" rows="2" placeholder="例如：海邊風很大、鳥正在飛、想拍絲綢流水…"></textarea></label>
   <button id="generateBtn" class="btn primary full">✦ 產生我的攝影設定</button>
   <div id="result" class="result" hidden></div>
